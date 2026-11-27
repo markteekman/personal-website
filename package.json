@@ -1,0 +1,64 @@
+{
+  "name": "mark-teekman",
+  "description": "Mark Teekman website built with Accessible Astro Starter.",
+  "version": "0.0.1",
+  "author": "Incluud",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [
+    "astro",
+    "astro-component",
+    "astro-components",
+    "accessible",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "responsive",
+    "ui-library",
+    "ui-components",
+    "blog",
+    "portfolio"
+  ],
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@iconify-json/lucide": "^1.2.105",
+    "@typescript-eslint/eslint-plugin": "^8.59.1",
+    "@typescript-eslint/parser": "^8.59.1",
+    "astro": "^7.2.2",
+    "astro-compress": "^2.4.3",
+    "astro-icon": "^1.1.5",
+    "eslint": "^9.39.2",
+    "eslint-plugin-astro": "^1.7.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "globals": "^17.6.0",
+    "prettier": "^3.8.3",
+    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-css-order": "^2.2.0",
+    "prettier-plugin-tailwindcss": "^0.8.0",
+    "sass": "^1.99.0",
+    "tailwindcss": "^4.2.4"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.2.4",
+    "accessible-astro-components": "^5.9.0",
+    "accessible-astro-launcher": "^2.0.1",
+    "astro-seo": "^1.1.0"
+  },
+  "engines": {
+    "node": ">=24.19.0",
+    "npm": ">=11.17.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true,
+    "@parcel/watcher@2.6.0": true
+  },
+  "private": true
+}
