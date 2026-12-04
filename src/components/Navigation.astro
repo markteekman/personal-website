@@ -5,8 +5,8 @@ import Logo from './Logo.astro'
 import { LauncherTrigger } from 'accessible-astro-launcher'
 ---
 
-<div id="main-navigation" class="py-8">
-  <div class="container">
+<div id="main-navigation">
+  <div class="container py-4">
     <Logo />
     <div class="wrapper">
       <nav class="desktop-menu" aria-label="Main navigation desktop">
@@ -41,7 +41,9 @@ import { LauncherTrigger } from 'accessible-astro-launcher'
         menuItems.forEach((menuItem) => {
           const itemPath = menuItem.pathname.replace(/\/+$/, '') || '/'
           const isHome = itemPath === '/'
-          const isActive = isHome ? currentPath === '/' : currentPath === itemPath || currentPath.startsWith(itemPath + '/')
+          const isActive = isHome
+            ? currentPath === '/'
+            : currentPath === itemPath || currentPath.startsWith(itemPath + '/')
 
           if (isActive) {
             menuItem.classList.add('is-active')
@@ -212,10 +214,38 @@ import { LauncherTrigger } from 'accessible-astro-launcher'
 
   #main-navigation {
     > .container {
+      --connector-size: 16px;
+
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      backdrop-filter: blur(10px);
+      border-inline-start: 1px solid var(--border-color-subtle);
+      border-inline-end: 1px solid var(--border-color-subtle);
+      // background-color: var(--background-color);
+
+      &:before,
+      &:after {
+        display: block;
+        position: absolute;
+        transform: rotate(45deg);
+        z-index: 2;
+        inset-block-end: -9px;
+        border: 1px solid var(--border-color-subtle);
+        background-color: oklch(from var(--color-neutral-800) 20% c h);
+        inline-size: var(--connector-size);
+        block-size: calc(var(--connector-size));
+        content: '';
+      }
+
+      &:before {
+        inset-inline-start: calc(var(--connector-size) / -2);
+      }
+
+      &:after {
+        inset-inline-end: calc(var(--connector-size) / -2);
+      }
     }
 
     .mobile-menu {
@@ -352,9 +382,9 @@ import { LauncherTrigger } from 'accessible-astro-launcher'
         inset-inline-end: 0;
         inset-inline-start: 0;
         box-shadow: var(--elevation-4);
-        background: var(--background-color);
         border: 2px solid var(--border-color-subtle);
         border-radius: var(--radius-l);
+        background: var(--background-color);
         padding: var(--space-m);
         min-inline-size: 275px;
 

@@ -10,7 +10,6 @@
   }
 
   @include breakpoint(xl) {
-    padding-inline: calc(2rem / 2);
     max-width: 1200px;
   }
 

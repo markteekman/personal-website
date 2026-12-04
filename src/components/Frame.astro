@@ -1,0 +1,81 @@
+---
+/**
+ * Frame Component
+ *
+ * @description A simple frame component that adds spacing and a border to its content.
+ */
+interface Props {
+  /**
+   * Additional classes to apply to the Frame
+   */
+  class?: string
+  /**
+   * Connects two frames with nodes
+   */
+  connector?: 'top' | 'bottom' | 'both' | 'none'
+}
+
+const { class: className, connector } = Astro.props
+---
+
+<section class="frame">
+  <div class:list={[className, 'container']}>
+    {connector === 'top' || connector === 'both' ? <div class="connector-top" /> : null}
+    <slot />
+    {connector === 'bottom' || connector === 'both' ? <div class="connector-bottom" /> : null}
+  </div>
+</section>
+
+<style lang="scss">
+  :global(.frame) {
+    --connector-size: 16px;
+
+    border-block-end: 1px solid var(--border-color-subtle);
+  }
+
+  .container {
+    position: relative;
+    border-inline-start: 1px solid var(--border-color-subtle);
+    border-inline-end: 1px solid var(--border-color-subtle);
+    background-color: var(--background-color);
+
+    [class*='connector'] {
+      &:before,
+      &:after {
+        display: block;
+        position: absolute;
+        transform: rotate(45deg);
+        z-index: 2;
+        border: 1px solid var(--border-color-subtle);
+        background-color: oklch(from var(--color-neutral-800) 20% c h);
+        inline-size: var(--connector-size);
+        block-size: calc(var(--connector-size));
+        content: '';
+      }
+
+      &:before {
+        inset-inline-start: calc(var(--connector-size) / -2);
+      }
+
+      &:after {
+        inset-inline-end: calc(var(--connector-size) / -2);
+      }
+
+      &[class*='-top'] {
+        &:before,
+        &:after {
+          inset-block-start: -1px;
+          // border-block-start: none;
+        }
+      }
+
+      &[class*='-bottom'] {
+        &:before,
+        &:after {
+          inset-block-end: calc(var(--connector-size) / -2);
+          // border-block-end: none;
+        }
+      }
+    }
+  }
+</style>

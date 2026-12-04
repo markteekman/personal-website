@@ -1,18 +1,32 @@
 ---
 import DefaultLayout from '@layouts/DefaultLayout.astro'
-import { Heading, Notification } from 'accessible-astro-components'
+import Frame from '@components/Frame.astro'
+import { Heading } from 'accessible-astro-components'
 ---
 
-<DefaultLayout title="Mark Teekman" useTitleTemplate={false}>
-  <section class="my-24">
-    <div class="space-content container">
-      <Heading level="h1">Mark Teekman</Heading>
-      <p class="text-2xl">
-        This is a barebones accessible Astro foundation with the core layout, navigation, footer, and styles intact.
-      </p>
-      <Notification type="info">
-        <p>Start by editing this page, theme.config.ts, and the navigation to match your project.</p>
-      </Notification>
+<DefaultLayout title="Mark Teekman's Personal Website" useTitleTemplate={false}>
+  <Frame class="py-48" connector="bottom">
+    <div class="space-content">
+      <Heading level="h1">Hero</Heading>
+      <p class="text-2xl">My personal website.</p>
     </div>
-  </section>
+  </Frame>
+  <Frame class="py-48" connector="bottom">
+    <div class="space-content">
+      <Heading level="h1">About</Heading>
+      <p class="text-2xl">Who am I.</p>
+    </div>
+  </Frame>
+  <Frame class="py-48" connector="bottom">
+    <div class="space-content">
+      <Heading level="h1">Projects</Heading>
+      <p class="text-2xl">Some stuff I made.</p>
+    </div>
+  </Frame>
+  <Frame class="py-48" connector="bottom">
+    <div class="space-content">
+      <Heading level="h1">Notes</Heading>
+      <p class="text-2xl">Writing down thoughts.</p>
+    </div>
+  </Frame>
 </DefaultLayout>
